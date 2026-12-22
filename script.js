@@ -25,13 +25,15 @@ function display (allItems){
                         </div>
 
                         <div class="card-body">
-                            <a href="#" class="card-link btn btn-outline-success  fw-bold">Add to Card</a>
-                            <a href="#" class="card-link btn btn-outline-info fw-bold">Details</a>
+                            <button onclick="addToCart('${item.idDrink}') " class="add_to_cart card-link btn btn-outline-success  fw-bold">Add to Group</button>
+                            <button  class="card-link btn btn-outline-info fw-bold">Details</button>
                         </div>
                         `
         itemContainer.appendChild(div)
     });
 }
+
+
 
 // Seacrch Bar Functions
 
@@ -55,3 +57,54 @@ navForm.addEventListener("submit",(e)=>{
         itemContainer.innerHTML = '<h2 class = "m-auto display-1 fw-bolder text-danger"> Not found  </h2>'
     }
 })
+
+// Add to Group section
+
+let cartItemContainer = document.getElementById("cart_list_container")
+let itemCount = document.getElementById("item-count")
+function addToCart (id)
+{
+    const cartArray = Array.from(cartItemContainer.children)
+    const count = cartArray.length
+    console.log(count)
+    if(count +1>7)
+    {
+        alert("You cannot Add More than 7 items")
+        return
+    }
+    
+    const clickBtn = event.target
+    clickBtn.classList.add('disabled')
+
+
+    const slctDrink = allDrinks.find(drink => drink.idDrink === id)
+    const div = document.createElement('div')
+    const li = document.createElement("li")
+    li.classList.add("list-group-item")
+    div.classList.add('d-flex','justify-content-center','align-items-center','hstack','gap-2' )
+    div.innerHTML = `
+    <span class="fw-bold fs-6">${count+1}</span>
+    <img src="${slctDrink.strDrinkThumb}" alt="" class="w-25 m-3 rounded-circle">
+    <span class="fw-bold">${slctDrink.strDrink}</span>
+    `
+    const crsBtn = document.createElement("button")
+    crsBtn.classList.add('btn','ms-auto','fw-bold','border-0')
+    crsBtn.textContent = '❌'
+
+    crsBtn.onclick = function()
+    {
+        removeItem(clickBtn)
+    }
+
+    div.appendChild(crsBtn)
+    li.appendChild(div)
+    cartItemContainer.appendChild(li)
+    itemCount.innerText=''
+    itemCount.textContent = count + 1
+}
+
+function removeItem(clickBtn)
+{
+    clickBtn.classList.remove("disabled")
+    event.target.closest("li").remove()
+}

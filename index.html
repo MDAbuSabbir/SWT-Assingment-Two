@@ -38,7 +38,8 @@
 
                         </ul>
                         <form id="nav_form" class="d-flex">
-                            <input id="nav_input" class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                            <input id="nav_input" class="form-control me-2" type="search" placeholder="Search"
+                                aria-label="Search">
                             <button id="nav_btn" class="btn btn-outline-success" type="submit">Search</button>
                         </form>
                     </div>
@@ -62,18 +63,33 @@
                             </div>
 
                             <div class="card-body">
-                                <a href="#" class="card-link btn btn-outline-success  fw-bold">Add to Card</a>
-                                <a href="#" class="card-link btn btn-outline-info fw-bold">Details</a>
+                                <button onclick="addToCart()" class="card-link btn btn-outline-success  fw-bold">Add to
+                                    Group</button>
+                                <button class="card-link btn btn-outline-info fw-bold">Details</button>
                             </div>
                         </div>
                         <!-- Card Sample -->
                     </div>
                     <div class=" add-to-cart border-1 border-black col-lg-3 col-md-3 col-12  m-lg-0 m-md-0 mt-sm-5">
-                            <h1 class="">Selected Items</h1>
+                        <h3 class="">Selected Items : <span id="item-count">0</span></h3>
+                        <div id="cart_container " class="d-flex justify-content-evenly mt-3">
+                            <span class="fw-bold">SL</span>
+                            <span class="fw-bold">Img</span>
+                            <span class="fw-bold">Name</span>
+                            <span class="fw-bold">Delete</span>
                         </div>
+                        <hr>
+                        
+                            <ul id="cart_list_container" 
+                            class="list-group list-group-flush ">
+                                
+                                
+                            </ul>
+                        
+                    </div>
                 </div>
             </div>
-            
+
 
     </main>
 </body>
