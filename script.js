@@ -26,7 +26,11 @@ function display (allItems){
 
                         <div class="card-body">
                             <button onclick="addToCart('${item.idDrink}') " class="add_to_cart card-link btn btn-outline-success  fw-bold">Add to Group</button>
-                            <button  class="card-link btn btn-outline-info fw-bold">Details</button>
+                            <button  
+                            type="button" data-bs-toggle="modal"
+                            data-bs-target="#myModal"
+                            onclick="seeDetails('${item.idDrink}') " 
+                            class="card-link btn btn-outline-info fw-bold">Details</button>
                         </div>
                         `
         itemContainer.appendChild(div)
@@ -103,8 +107,33 @@ function addToCart (id)
     itemCount.textContent = count + 1
 }
 
+function seeDetails(id)
+{
+    const slctDrink = allDrinks.find(drink => drink.idDrink === id)
+
+    // Modal Start From Here
+    const div = document.createElement("div")
+    const modTitle = document.getElementById("modTitle")
+    const modBody = document.getElementById("modBody")
+    modTitle.textContent = slctDrink.strDrink
+    modBody.innerHTML = `
+    <img src="${slctDrink.strDrinkThumb}" alt="" class="w-100 mb-3">
+    <h4>Cagegory : ${slctDrink.strCategory}</h4>
+    <h3>Present in : ${slctDrink.strGlass}</h3>
+    <p>  Instruction : ${slctDrink.strInstructions}</p>
+    `
+    
+
+    // Modal End Here
+}
+
 function removeItem(clickBtn)
 {
     clickBtn.classList.remove("disabled")
     event.target.closest("li").remove()
+    const cartArray = Array.from(cartItemContainer.children)
+    const count = cartArray.length 
+    itemCount.innerText=''
+    itemCount.textContent = count
+
 }
