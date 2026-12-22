@@ -3,7 +3,7 @@ let allDrinks = []
 fetch("https://www.thecocktaildb.com/api/json/v1/1/search.php?f=a")
 .then(res => res.json())
 .then(data => {
-    console.log(data)
+    
     display(data.drinks)
     allDrinks = data.drinks
 })
@@ -70,7 +70,6 @@ function addToCart (id)
 {
     const cartArray = Array.from(cartItemContainer.children)
     const count = cartArray.length
-    console.log(count)
     if(count +1>7)
     {
         alert("You cannot Add More than 7 items")
