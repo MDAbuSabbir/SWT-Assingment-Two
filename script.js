@@ -87,7 +87,7 @@ function addToCart (id)
     li.classList.add("list-group-item")
     div.classList.add('d-flex','justify-content-center','align-items-center','hstack','gap-2' )
     div.innerHTML = `
-    <span class="fw-bold fs-6">${count+1}</span>
+    
     <img src="${slctDrink.strDrinkThumb}" alt="" class="w-25 m-3 rounded-circle">
     <span class="fw-bold">${slctDrink.strDrink}</span>
     `
@@ -120,7 +120,7 @@ function seeDetails(id)
     <img src="${slctDrink.strDrinkThumb}" alt="" class="w-100 mb-3">
     <h4>Cagegory : ${slctDrink.strCategory}</h4>
     <h3>Present in : ${slctDrink.strGlass}</h3>
-    <p>  Instruction : ${slctDrink.strInstructions}</p>
+    <p>  <b> Instruction</b> : ${slctDrink.strInstructions}</p>
     `
     
 
